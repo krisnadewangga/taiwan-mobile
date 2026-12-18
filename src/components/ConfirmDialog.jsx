@@ -26,7 +26,7 @@ export default function ConfirmDialog({
   return (
     <dialog
       ref={ref}
-      className="w-[min(440px,calc(100vw-32px))] rounded-2xl border-0 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm"
+      className="fixed left-1/2 top-1/2 m-0 max-h-[calc(100dvh-2rem)] w-[min(440px,calc(100vw-32px))] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-2xl border-0 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-950/60 backdrop:backdrop-blur-sm"
       aria-labelledby="dialog-title"
       onCancel={(e) => {
         e.preventDefault() // let React state decide when to close
