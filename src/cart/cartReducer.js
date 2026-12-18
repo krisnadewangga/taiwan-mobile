@@ -27,7 +27,7 @@ export function getQty(state, id) {
   return state.items.find((item) => item.id === id)?.qty ?? 0
 }
 
-export function cartReducer(state, action) {
+export function cartReducer(state = initialState, action) {
   switch (action.type) {
     case 'ADD': {
       const { product } = action

@@ -105,6 +105,12 @@ describe('REMOVE / CLEAR', () => {
   })
 })
 
+describe('initialization', () => {
+  it('returns an initial cart when Redux initializes the reducer', () => {
+    expect(cartReducer(undefined, { type: '@@redux/INIT' })).toEqual(initialState)
+  })
+})
+
 describe('totals', () => {
   it('is 0 for an empty cart', () => {
     expect(totalQuantity(initialState)).toBe(0)

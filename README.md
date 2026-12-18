@@ -1,6 +1,6 @@
-# Taiwan Mobile Shop: shopping cart (React + Vite)
+# 精品商店：購物車（React + Redux Toolkit + Vite）
 
-A small product page with a shopping cart and a simulated checkout.
+A responsive Traditional Chinese storefront with a shopping cart and a simulated checkout.
 
 ## Features
 
@@ -9,6 +9,7 @@ A small product page with a shopping cart and a simulated checkout.
 3. **Total quantity**: sum of all item quantities, shown in the header badge and in the cart summary.
 4. **Search**: live filter by product name or category, with a clear button and a "No products found" state.
 5. **Quantity fix**: quantity can be changed by any amount (typed or with +/−), the same product merges into one line, and each line is limited to **1–5**.
+6. **State management**: Redux Toolkit stores cart state, while a store subscription persists updates to `localStorage`.
 
 The cart is saved in `localStorage`, so it survives a page refresh.
 

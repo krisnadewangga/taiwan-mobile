@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { STRINGS } from '../strings.js'
 
 const ToastContext = createContext(null)
 const DURATION_MS = 3000
@@ -31,14 +32,19 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ notify }}>
       {children}
-      <div className="toast-region" role="status" aria-live="polite">
+      <div className="fixed bottom-4 right-4 z-[100] flex max-w-[calc(100vw-32px)] flex-col gap-2" role="status" aria-live="polite">
         {toasts.map((t) => (
-          <div key={t.id} className={`toast toast-${t.type}`}>
-            <span>{t.message}</span>
+          <div
+            key={t.id}
+            className={`flex items-center justify-between gap-3 rounded-xl px-4 py-3 text-sm font-medium text-white shadow-xl shadow-slate-900/15 ${
+              t.type === 'warning' ? 'bg-amber-700' : t.type === 'info' ? 'bg-slate-700' : 'bg-emerald-700'
+            }`}
+          >
+            <span className="max-w-72">{t.message}</span>
             <button
               type="button"
-              className="toast-close"
-              aria-label="Dismiss notification"
+              className="rounded-md px-1 text-lg leading-none text-white/80 hover:bg-white/10 hover:text-white"
+              aria-label={STRINGS.dismissNotification}
               onClick={() => dismiss(t.id)}
             >
               ×
